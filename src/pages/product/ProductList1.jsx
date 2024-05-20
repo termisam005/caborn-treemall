@@ -6,31 +6,19 @@ import ImgComponent from '../../components/common/ImgComponent';
 import Footer from '../../components/layout/Footer';
 import TotallCts from '../../components/common/TotallCts';
 import data1 from './data1';
+import data2 from './data2.json';
 import List from '../../components/common/List';
 
 
 const ProductList1 = () =>{
 
     const [products, setProducts] = useState(data1);
-    //const [products2, setProducts2] = useState(data2);
     const [copyStatus, setCopyStatus] = useState(true);
 
     useEffect(()=>{
         console.log(products);
     }, [products]);
 
-
-    const seeList = () => {
-        setProducts(products.map((a, i) => {
-            return(
-                <List key={i} product={products[i]} i={i + 1} />
-            )
-        }));
-        setCopyStatus(false);
-    };
-
-    const renderList = seeList();
-    
     return(
         <div className='wrap'>
             <div className='contents'>
@@ -42,14 +30,21 @@ const ProductList1 = () =>{
                 </Header>
                 <article className='product_list'>
                     <ul>
-                        {renderList}
+                        {products.map((a, i)=>{
+                            return(
+                                <List key={i} product={products[i]} i={i + 1} />
+                            )
+                        })}
                     </ul>
                     <div className={copyStatus? 'copy_zone' : 'hide'}>
-                        <button type='button' className='btn_m btn_box primary' onClick={seeList}>
-                            리스트 보기
+                        <button type='button' className='btn_m btn_box primary' onClick={()=>{
+                            let copy = [...products, ...data2];
+                            setProducts(copy);
+                            setCopyStatus(false);
+                        }}>
+                            더보기
                         </button>
                     </div>
-
                 </article>
                 <Footer className={'footer'}>
                     <div className='footer_cts'>
